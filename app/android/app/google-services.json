@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "727479813570",
+    "project_id": "briefready-b191c",
+    "storage_bucket": "briefready-b191c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:727479813570:android:c143606a2b95916cdc825b",
+        "android_client_info": {
+          "package_name": "com.example.briefready"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "727479813570-u077u1t98h3u049ujnsdtufmd6kuf5h9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDm5r7Errz24W806YAJCygbUNplf7MEVEg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "727479813570-u077u1t98h3u049ujnsdtufmd6kuf5h9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "727479813570-2jrgkb0j6mvfscfp3mjuniu4opkuv3do.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.briefready"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

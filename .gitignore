@@ -1,0 +1,8 @@
+node_modules/
+.dart_tool/
+build/
+.idea/
+.DS_Store
+Pods/
+**/ephemeral/
+.env
