@@ -21,7 +21,7 @@ class _H extends State<HomeScreen> {
     final body = Column(children: [
       if (s.error != null) MaterialBanner(content: Text(s.error!), backgroundColor: Theme.of(c).colorScheme.errorContainer,
         actions: [TextButton(onPressed: s.clearError, child: const Text('Dismiss'))]),
-      Expanded(child: s.current.analysis == null ? _welcome(c, s) : _results()),
+      Expanded(child: s.current.analysis == null ? _welcome(c, s) : _results(c)),
     ]);
     return Scaffold(
       drawer: wide ? null : const Drawer(child: Sidebar()),
@@ -46,8 +46,28 @@ class _H extends State<HomeScreen> {
           label: const Text('Analyze Request')),
       ]),
     ])));
-  Widget _results() => DefaultTabController(length: 4, child: Column(children: const [
-    TabBar(isScrollable: true, tabs: [Tab(text: 'Request'), Tab(text: 'Findings'), Tab(text: 'Brief'), Tab(text: 'Questions')]),
-    Expanded(child: TabBarView(children: [QuoteHighlighter(), FindingsPanel(), BriefEditorPanel(), QuestionsPanel()])),
-  ]));
+  Widget _results(BuildContext c) => LayoutBuilder(
+    builder: (c, box) => box.maxWidth >= 800
+        ? Row(children: const [
+      Expanded(flex: 5, child: QuoteHighlighter()),
+      VerticalDivider(width: 1),
+      Expanded(flex: 6, child: _RightTabs()),
+    ])
+        : DefaultTabController(
+        length: 4,
+        child: Column(children: const [
+          TabBar(isScrollable: true, tabs: [Tab(text: 'Request'), Tab(text: 'Findings'), Tab(text: 'Brief'), Tab(text: 'Questions')]),
+          Expanded(child: TabBarView(children: [QuoteHighlighter(), FindingsPanel(), BriefEditorPanel(), QuestionsPanel()])),
+        ])),
+  );
+}
+class _RightTabs extends StatelessWidget {
+  const _RightTabs();
+  @override
+  Widget build(BuildContext c) => DefaultTabController(
+      length: 3,
+      child: Column(children: const [
+        TabBar(tabs: [Tab(text: 'Findings'), Tab(text: 'Brief'), Tab(text: 'Questions')]),
+        Expanded(child: TabBarView(children: [FindingsPanel(), BriefEditorPanel(), QuestionsPanel()])),
+      ]));
 }

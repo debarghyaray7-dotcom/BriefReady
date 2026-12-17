@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_state.dart';
+import '../services/export_service.dart';
 
 class QuestionsPanel extends StatelessWidget {
   const QuestionsPanel({super.key});
@@ -13,7 +14,7 @@ class QuestionsPanel extends StatelessWidget {
     return ListView(padding: const EdgeInsets.all(16), children: [
       Wrap(spacing: 8, children: [
         FilledButton.icon(onPressed: () => copy(a['clientMessage'] ?? '', 'Client message copied'), icon: const Icon(Icons.copy), label: const Text('Copy Client Message')),
-        OutlinedButton.icon(onPressed: () => copy(a['brief']['markdown'] ?? '', 'Markdown copied — paste into a .md file or print to PDF'), icon: const Icon(Icons.download), label: const Text('Export Markdown')),
+        OutlinedButton.icon(onPressed: () => copy(buildMarkdown(sess), 'Markdown copied'), icon: const Icon(Icons.download), label: const Text('Export Markdown')),
       ]),
       const SizedBox(height: 12),
       for (final p in ['High', 'Medium', 'Low']) for (final q in sess.questions.where((x) => x['priority'] == p)) Card(child: ListTile(
