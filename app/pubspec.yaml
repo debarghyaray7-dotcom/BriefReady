@@ -3,6 +3,8 @@ description: Nothing guessed. Everything quoted.
 publish_to: none
 environment: {sdk: '>=3.3.0 <4.0.0'}
 dependencies:
+  pdf: ^3.11.1
+  printing: ^5.13.1
   flutter: {sdk: flutter}
   provider: ^6.1.2
   http: ^1.2.1
