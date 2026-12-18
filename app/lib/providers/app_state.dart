@@ -53,7 +53,7 @@ class AppState extends ChangeNotifier {
           title: line.length > 40 ? '${line.substring(0, 40)}…' : line, text: text.trim(), analysis: a);
       sessions.insert(0, current); _save();
     } on ApiException catch (e) { error = e.message; }
-    catch (_) { error = 'Cannot reach the server. Check the API URL in your profile settings.'; }
+    catch (_) { error = 'Cannot reach the server. If it was idle it may take up to a minute to wake up. Tap Retry.'; }
     loading = false; notifyListeners();
   }
   @override void dispose() { _t?.cancel(); super.dispose(); }

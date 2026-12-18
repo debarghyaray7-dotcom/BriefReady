@@ -25,11 +25,13 @@ class QuoteHighlighter extends StatelessWidget {
         children: ok ? [TextSpan(text: text.substring(0, a)),
           TextSpan(text: text.substring(a, b), style: TextStyle(backgroundColor: col.withOpacity(.35), fontWeight: FontWeight.bold)),
           TextSpan(text: text.substring(b))] : [TextSpan(text: text)])))),
+      if (ok) Padding(padding: const EdgeInsets.only(top: 8),
+          child: Text('Highlighted: ${f?['label']} — ${f?['title']}', style: const TextStyle(fontWeight: FontWeight.bold))),
       const SizedBox(height: 8),
       const Text('Tap a finding to highlight its exact quote:'),
       Wrap(spacing: 6, runSpacing: 6, children: [for (final x in sess.findings.where((x) => x['quote'] != null)) ChoiceChip(
         selected: x['id'] == s.highlightId, avatar: Icon(Icons.circle, size: 10, color: labelColor(x['label'])),
-        label: Text(x['title'] ?? x['quote']), onSelected: (_) => s.highlight(x['id']))]),
+        label: Text(x['quote']), onSelected: (_) => s.highlight(x['id']))]),
     ]);
   }
 }

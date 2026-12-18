@@ -20,7 +20,11 @@ class _H extends State<HomeScreen> {
     final s = c.watch<AppState>(); final wide = MediaQuery.of(c).size.width >= 800;
     final body = Column(children: [
       if (s.error != null) MaterialBanner(content: Text(s.error!), backgroundColor: Theme.of(c).colorScheme.errorContainer,
-        actions: [TextButton(onPressed: s.clearError, child: const Text('Dismiss'))]),
+        actions: [
+          TextButton(onPressed: () { s.clearError(); if (ctl.text.trim().isNotEmpty) s.analyze(ctl.text); }, child: const Text('Retry')),
+          TextButton(onPressed: s.clearError, child: const Text('Dismiss')),
+        ],
+      ),
       Expanded(child: s.current.analysis == null ? _welcome(c, s) : _results(c)),
     ]);
     return Scaffold(
@@ -45,6 +49,7 @@ class _H extends State<HomeScreen> {
           icon: s.loading ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.search),
           label: const Text('Analyze Request')),
       ]),
+      if (s.loading) const Padding(padding: EdgeInsets.only(top: 12), child: Text('Analyzing… the free server can take up to a minute to wake up.', textAlign: TextAlign.center)),
     ])));
   Widget _results(BuildContext c) => LayoutBuilder(
     builder: (c, box) => box.maxWidth >= 800
